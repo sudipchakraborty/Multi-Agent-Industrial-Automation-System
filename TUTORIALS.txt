@@ -1,0 +1,172 @@
+MD file, 
+how I follow procedure
+youtube video
+
+open vs code
+===============================
+create folder:
+mkdir industrial-ai-system
+open project folder from vscode> file>open folder
+
+create virtual environment:
+python -m venv venv
+.\venv\Scripts\Activate.ps1	// activate virtual environment
+python -m pip install --upgrade pip
+
+create a file name "requirements.txt" and place the package and run
+pip install -r .\requirements.txt
+
+deactivate
+Remove-Item -Recurse -Force venv
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip setuptools wheel
+pip install -r requirements.txt
+
+
+download and install MQTT for windows. after installation:
+go to install folder> right click and click on open in terminal..
+Open CMD: .\mosquitto 
+….If broker starts successfully: ….Opening ipv4 listen socket on port 1883.
+Keep this terminal running.
+
+
+CREATE MQTT SUBSCRIBER
+==========================
+Inside project: industrial-ai-system/
+Create folder: mqtt/
+Create file: mqtt/mqtt_subscriber.py
+add the code.
+
+open terminal and run: python mqtt/mqtt_subscriber.py
+
+
+
+NOW CREATE MQTT PUBLISHER (SIMULATOR)
+Create file: mqtt/mqtt_publisher.py and paste the code
+
+RUN PUBLISHER: Open another terminal:
+python mqtt/mqtt_publisher.py
+
+
+
+NOW WE BUILD THE FIRST AI AGENT
+===================================
+Create: folder agents/
+under this folder: Create file:
+agents/fault_agent.py and paste the code.
+
+
+
+NOW MODIFY MQTT SUBSCRIBER
+
+Open:
+
+mqtt/mqtt_subscriber.py
+IMPORT AGENT
+
+Add:
+
+from agents.fault_agent import FaultDetectionAgent
+CREATE AGENT OBJECT
+
+Add after MQTT config:
+
+fault_agent = FaultDetectionAgent()
+
+
+
+MODIFY on_message()
+
+Replace this:
+
+print("================================")
+
+with this:
+
+print("================================")
+
+# AI Agent Analysis
+alerts = fault_agent.analyze(data)
+
+print("\n===== AI FAULT ANALYSIS =====")
+
+for alert in alerts:
+    print(alert)
+
+print("=============================")
+
+
+
+RUN AGAIN
+Terminal 1
+python mqtt/mqtt_subscriber.py
+
+Terminal 2
+python mqtt/mqtt_publisher.py
+
+
+
+Create empty files if they do not exist.
+
+In VS Code:
+
+Right click folder
+New File
+Name:
+__init__.py
+
+Do this for:
+
+agents
+mqtt
+
+RUN AGAIN
+Terminal 1
+python mqtt/mqtt_subscriber.py
+Terminal 2
+python mqtt/mqtt_publisher.py
+/////////////////////////////////////////
+
+
+
+DASHBOARD BUILD
+////////////////////////////////////////
+Create:dashboard/dashboard.py and add the code
+
+Create: utils/shared_data.py ADD THIS CODE
+
+MODIFY MQTT SUBSCRIBER
+------------------------
+Open: mqtt/mqtt_subscriber.py
+Add: from utils.shared_data import latest_data
+
+
+UPDATE SHARED DATA
+Inside on_message() after alerts generation:
+
+
+
+
+/////////////
+STEP 6 — RUN MQTT SUBSCRIBER
+
+Terminal 1:
+python -m mqtt.mqtt_subscriber
+Keep running.
+
+STEP 7 — RUN MQTT PUBLISHER
+
+Terminal 2:
+python mqtt/mqtt_publisher.py
+Keep running.
+
+STEP 8 — RUN DASHBOARD
+Terminal 3: python -m streamlit run dashboard/dashboard.py
+
+
+
+
+
+
+
