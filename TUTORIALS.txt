@@ -145,9 +145,6 @@ Add: from utils.shared_data import latest_data
 UPDATE SHARED DATA
 Inside on_message() after alerts generation:
 
-
-
-
 /////////////
 STEP 6 — RUN MQTT SUBSCRIBER
 
@@ -164,7 +161,11 @@ Keep running.
 STEP 8 — RUN DASHBOARD
 Terminal 3: python -m streamlit run dashboard/dashboard.py
 
+//////////////////////////////
 
+Create folder, name "database"
+create file  /db.py and paste the code and run once 
+python main.py
 
 
 
